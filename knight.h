@@ -34,4 +34,8 @@ class knight : public piece{
 
             return true;
         }
+
+        bool can_attack(position p, Board &board) override{
+            return isValidMove(p,board);
+        }
 };
