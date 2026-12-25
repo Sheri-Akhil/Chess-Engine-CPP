@@ -61,6 +61,44 @@ class pawn : public piece{
 
             // Diagonal capture
             if(abs(col_diff) == 1 && row_diff == direction){
+                if(target != nullptr){
+                    return color != target->get_color();
+                }
+            }
+
+            return false;
+        }
+
+        bool can_attack(position p, Board &board) override{
+            // pawn can attack only in diagonal path
+
+            int end_row = p.row;
+            int end_column = p.column;
+
+            int curr_row = this->pos.row;
+            int curr_column = this->pos.column;
+
+            // Boundary check
+            if(end_row < 0 || end_row > 7 || end_column < 0 || end_column > 7)
+                return false;
+
+            // Same position check
+            if(curr_row == end_row && curr_column == end_column)
+                return false;
+
+            piececolor color = this->get_color();
+
+            int direction = (color == piececolor::WHITE) ? -1 : 1;
+
+            int starting_row = (color == piececolor::WHITE) ? 6 : 1;
+
+            piece* target = board.get(p);
+
+            int row_diff = end_row - curr_row;
+            int col_diff = end_column - curr_column;
+
+            // Diagonal capture
+            if(abs(col_diff) == 1 && row_diff == direction){
 
                 if(target != nullptr){
                     return color != target->get_color();
@@ -68,5 +106,6 @@ class pawn : public piece{
             }
 
             return false;
+
         }
 };
