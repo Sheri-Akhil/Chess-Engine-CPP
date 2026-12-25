@@ -24,6 +24,7 @@ class piece{
         piececolor color;
         piecetype type;
         position pos;
+        bool has_moved = false;
     
     public:
         
@@ -31,6 +32,8 @@ class piece{
             : color(c) , type(t) , pos(p) {}
 
         virtual bool isValidMove(position p,Board &board) = 0;
+
+        virtual bool can_attack(position p, Board &board) = 0;
 
         piececolor get_color(){
             return this->color;
@@ -46,6 +49,14 @@ class piece{
 
         void set_position(position p){
             this->pos = p;
+        }
+
+        bool get_has_moved(){
+            return this->has_moved;
+        }
+
+        void set_has_moved(bool value){
+            this->has_moved = value;
         }
 
         char get_symbol(){
